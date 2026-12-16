@@ -127,6 +127,9 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 @media (max-width:480px){ .marca{font-size:1rem} .marca .cara{width:30px;height:30px} .nav ul{gap:0} .marca,.nav ul a{white-space:nowrap} .nav ul a{padding:8px 6px;font-size:.88rem} }
 @media (max-width:400px){ .marca .nombre{display:none} }
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
+.nav ul a.crg{border:2px solid var(--tinta);background:#fff}
+.nav ul a.crg:hover{background:var(--tinta);color:#fff}
+@media (max-width:480px){.nav .envoltura{gap:8px}.nav ul a{padding:7px 5px;font-size:.84rem}.nav ul a.crg{padding:3px 7px;margin-left:2px}}
 </style>
 </head>
 <body>
@@ -142,6 +145,7 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 <li><a href="#talleres">Talleres</a></li>
 <li><a href="#impresion-3d">3D</a></li>
 <li><a href="#sobre-mi">Sobre mí</a></li>
+<li><a class="crg" href="https://github.com/clubroboticagranada" target="_blank" rel="noopener" title="Club Robótica Granada en GitHub">CRG ↗</a></li>
 </ul>
 </nav>
 </div>
@@ -366,7 +370,7 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 <div class="sobre">
 <div class="avatar" aria-hidden="true">PM</div>
 <div>
-<p><strong>Pablo Moraga</strong>, maestro de Educación Primaria, miembro del Club Robótica Granada. Enredado entre teclas e impresoras 3D.</p>
+<p><strong>Pablo Moraga</strong>, maestro de Educación Primaria, miembro del <a href="https://github.com/clubroboticagranada" target="_blank" rel="noopener">Club Robótica Granada</a>. Enredado entre teclas e impresoras 3D.</p>
 <p>El material se publica con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">Creative Commons BY-NC-ND 4.0</a>: puedes usarlo y compartirlo citando la autoría. No se permite su uso comercial ni hacer obras derivadas.</p>
 <ul>
 <li>micro:bit</li><li>MakeCode</li><li>Arduino</li><li>ESP32</li><li>Impresión 3D</li><li>eXeLearning</li>
@@ -379,7 +383,7 @@ footer .envoltura{display:flex;justify-content:space-between;gap:16px;flex-wrap:
 <footer>
 <div class="envoltura">
 <span>© Pablo Moraga · Contenidos con licencia <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.es">CC BY-NC-ND 4.0</a></span>
-<a href="https://github.com/pablomoraga">github.com/pablomoraga</a>
+<span><a href="https://github.com/pablomoraga">github.com/pablomoraga</a> · <a href="https://github.com/clubroboticagranada" target="_blank" rel="noopener">Club Robótica Granada en GitHub</a></span>
 </div>
 </footer>
 <script data-goatcounter="https://pablomoraga.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
