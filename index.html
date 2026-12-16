@@ -152,6 +152,13 @@ section.vacia{display:none}
 .filtros button{font:700 .9rem var(--cuerpo);color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:999px;padding:6px 14px;cursor:pointer;transition:transform .12s}
 .filtros button:hover{transform:translateY(-1px)}
 .filtros button[aria-pressed="true"]{background:var(--tinta);color:#fff;box-shadow:3px 3px 0 var(--ambar)}
+.barra-filtros{display:flex;flex-direction:column;gap:12px}
+.buscador input{width:100%;max-width:460px;font:600 1rem var(--cuerpo);color:var(--tinta);background:#fff;border:2px solid var(--tinta);border-radius:12px;padding:10px 14px;box-shadow:3px 3px 0 var(--ambar)}
+.buscador input:focus{outline:3px solid var(--ambar);outline-offset:2px}
+#sin-resultados{display:block;margin-top:10px;font-weight:700;color:var(--suave)}
+#sin-resultados[hidden]{display:none}
+.tarjeta .nuevo{display:inline-block;margin-bottom:6px;background:var(--ambar);color:var(--tinta);font-weight:800;font-size:.78rem;padding:3px 10px;border-radius:999px;border:2px solid var(--tinta)}
+.tarjeta .fecha{font-size:.82rem;color:var(--suave);margin:10px 0 0}
 </style>
 </head>
 <body>
@@ -204,6 +211,7 @@ section.vacia{display:none}
 <button type="button" data-f="robots" aria-pressed="false">Robots</button>
 <button type="button" data-f="3d" aria-pressed="false">Impresión 3D</button>
 </div>
+<div class="buscador"><input type="search" id="buscar" placeholder="Buscar: sensores, robot, Scratch…" aria-label="Buscar recursos" autocomplete="off"><span id="sin-resultados" hidden>No hay recursos que coincidan. Prueba con otra palabra.</span></div>
 </div>
 <section id="recursos">
 <div class="envoltura">
@@ -380,11 +388,10 @@ section.vacia{display:none}
 <div class="bloque-3d">
 <div>
 <span class="num">03 · IMPRESIÓN 3D</span>
-<h2>Diseños para imprimir</h2>
-<p>Carcasas, soportes y accesorios para micro:bit, ESP32 y otras placas que uso en mis proyectos. Pronto, con sus archivos STL listos para imprimir.</p>
+<h2>La impresora 3D, a clase</h2>
+<p>Un manual para llevar la impresión 3D al aula: cómo funciona la impresora, dónde encontrar modelos, cómo laminar y cómo diseñar con Tinkercad y Layerling, con retos para el alumnado.</p>
 <div class="botones" style="margin-top:22px">
 <a class="boton vacio" href="https://pablomoraga.github.io/impresion-3d-codigo-4.0/">Manual de impresión 3D en el aula →</a>
-<a class="boton vacio" href="https://github.com/pablomoraga/impresion3d">Diseños STL (en preparación) →</a>
 </div>
 </div>
 <div class="cubo" aria-hidden="true"><div><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
@@ -419,7 +426,25 @@ section.vacia{display:none}
 </div>
 </footer>
 <script>
-(function(){var bs=document.querySelectorAll('.filtros button');bs.forEach(function(b){b.addEventListener('click',function(){var f=b.getAttribute('data-f');bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});document.querySelectorAll('.tarjeta').forEach(function(t){t.hidden=!(f==='todos'||(' '+(t.getAttribute('data-cat')||'')+' ').indexOf(' '+f+' ')>-1)});document.querySelectorAll('section').forEach(function(s){var ts=s.querySelectorAll('.tarjeta');if(ts.length){var vis=false;ts.forEach(function(t){if(!t.hidden)vis=true});s.classList.toggle('vacia',!vis)}})})})})();
+(function(){
+var bs=document.querySelectorAll('.filtros button'),q=document.getElementById('buscar'),vacio=document.getElementById('sin-resultados'),f='todos';
+function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')}
+function aplicar(){var txt=norm(q.value).trim(),total=0;
+document.querySelectorAll('.tarjeta').forEach(function(t){var okF=f==='todos'||(' '+(t.getAttribute('data-cat')||'')+' ').indexOf(' '+f+' ')>-1;var okT=!txt||txt.split(/\s+/).every(function(p){return norm(t.textContent).indexOf(p)>-1});t.hidden=!(okF&&okT);if(!t.hidden)total++});
+document.querySelectorAll('section').forEach(function(s){var ts=s.querySelectorAll('.tarjeta');if(ts.length){var vis=false;ts.forEach(function(t){if(!t.hidden)vis=true});s.classList.toggle('vacia',!vis)}});
+vacio.hidden=total>0}
+bs.forEach(function(b){b.addEventListener('click',function(){f=b.getAttribute('data-f');bs.forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});aplicar()})});
+q.addEventListener('input',aplicar);
+// Fechas desde GitHub: «Nuevo» y «Actualizado»
+var M=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+function pintar(repos){var porNombre={};repos.forEach(function(r){porNombre[r.name.toLowerCase()]=r});
+document.querySelectorAll('.tarjeta').forEach(function(t){var l=t.querySelector('a[href*="github.com/pablomoraga/"]');if(!l)return;var r=porNombre[l.getAttribute('href').split('/').pop().toLowerCase()];if(!r)return;
+var c=new Date(r.created_at),p=new Date(r.pushed_at),dias=(Date.now()-c)/864e5;
+if(dias<=21&&!t.querySelector('.nuevo')){var e=document.createElement('span');e.className='nuevo';e.textContent='★ Nuevo';var h=t.querySelector('h3');h.parentNode.insertBefore(e,h)}
+if(!t.querySelector('.fecha')){var d=document.createElement('p');d.className='fecha';d.textContent='Actualizado: '+p.getDate()+' '+M[p.getMonth()]+' '+p.getFullYear();var ac=t.querySelector('.acciones');ac.parentNode.insertBefore(d,ac)}})}
+var k='repos-pm',c=null;try{c=JSON.parse(sessionStorage.getItem(k))}catch(e){}
+if(c){pintar(c)}else{fetch('https://api.github.com/users/pablomoraga/repos?per_page=100').then(function(r){return r.ok?r.json():[]}).then(function(d){if(!Array.isArray(d))return;var m=d.map(function(r){return {name:r.name,created_at:r.created_at,pushed_at:r.pushed_at}});try{sessionStorage.setItem(k,JSON.stringify(m))}catch(e){}pintar(m)}).catch(function(){})}
+})();
 </script>
 <script data-goatcounter="https://pablomoraga.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
